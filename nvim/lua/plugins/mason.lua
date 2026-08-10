@@ -1,33 +1,29 @@
--- Customize Mason plugins
+if true then return {} end -- WARN: REMOVE THIS LINE TO ACTIVATE THIS FILE
+
+-- Customize Mason
+-- Ne pas changer pour l'instant les packs marchent tres bien as is
 
 ---@type LazySpec
 return {
+  -- use mason-tool-installer for automatically installing Mason packages
   {
     "WhoIsSethDaniel/mason-tool-installer.nvim",
+    -- overrides `require("mason-tool-installer").setup(...)`
     opts = {
-      ensure_installed = { "json-lsp", "yaml-language-server", "vue-language-server", "stylua", "lua-language-server", "debugpy", "java-debug-adapter" },
+      -- Make sure to use the names found in `:Mason`
+      ensure_installed = {
+        -- install language servers
+        "lua-language-server",
+
+        -- install formatters
+        "stylua",
+
+        -- install debuggers
+        "debugpy",
+
+        -- install any other package
+        "tree-sitter-cli",
+      },
     },
-  },
-  {
-    "mfussenegger/nvim-dap",
-    config = function()
-      local dap = require "dap"
-      dap.adapters.java = function(callback)
-        callback {
-          type = "server",
-          host = "127.0.0.1",
-          port = 5005,
-        }
-      end
-      dap.configurations.java = {
-        {
-          type = "java",
-          request = "attach",
-          name = "Debug (Attach) - Remote",
-          hostName = "127.0.0.1",
-          port = 5005,
-        },
-      }
-    end,
   },
 }

@@ -36,25 +36,43 @@ apply_layout() {
     local override=$(cat "$STATE_FILE" 2>/dev/null || echo "0")
 
     if [ "$override" = "1" ]; then
-        hyprctl keyword general:gaps_in $DEFAULT_GAPS_IN
-        hyprctl keyword general:gaps_out $DEFAULT_GAPS_OUT
-        hyprctl keyword general:border_size $DEFAULT_BORDER
-        hyprctl keyword decoration:rounding $DEFAULT_ROUNDING
+        hyprctl eval "hl.config({
+            general = {
+                gaps_in = $DEFAULT_GAPS_IN,
+                gaps_out = $DEFAULT_GAPS_OUT,
+                border_size = $DEFAULT_BORDER,
+            },
+            decoration = {
+                rounding = $DEFAULT_ROUNDING,
+            },
+        })"
         show_waybar
         return
     fi
 
     if [ "$count" -eq 1 ]; then
-        hyprctl keyword general:gaps_in 0
-        hyprctl keyword general:gaps_out 0
-        hyprctl keyword general:border_size 0
-        hyprctl keyword decoration:rounding 0
+        hyprctl eval "hl.config({
+            general = {
+                gaps_in = 0,
+                gaps_out = 0,
+                border_size = 0,
+            },
+            decoration = {
+                rounding = 0,
+            },
+        })"
         hide_waybar
     else
-        hyprctl keyword general:gaps_in $DEFAULT_GAPS_IN
-        hyprctl keyword general:gaps_out $DEFAULT_GAPS_OUT
-        hyprctl keyword general:border_size $DEFAULT_BORDER
-        hyprctl keyword decoration:rounding $DEFAULT_ROUNDING
+        hyprctl eval "hl.config({
+            general = {
+                gaps_in = $DEFAULT_GAPS_IN,
+                gaps_out = $DEFAULT_GAPS_OUT,
+                border_size = $DEFAULT_BORDER,
+            },
+            decoration = {
+                rounding = $DEFAULT_ROUNDING,
+            },
+        })"
         hide_waybar
     fi
 }

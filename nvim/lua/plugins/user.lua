@@ -5,23 +5,22 @@ return {
     event = "BufRead",
     config = function() require("lsp_signature").setup() end,
   },
-
-  -- == Examples of Overriding Plugins ==
-
-  -- customize alpha options
   {
-    "goolord/alpha-nvim",
-    opts = function(_, opts)
-      -- customize the dashboard header
-      opts.section.header.val = {
- "█             ▀▀█    █             █                   ",
- "█   ▄   ▄▄▄     █    █   ▄   ▄▄▄   █ ▄▄    ▄▄▄   ▄▄▄▄▄ ",
- "█ ▄▀   █▀  █    █    █ ▄▀   █▀  ▀  █▀  █  █▀ ▀█     ▄▀ ",
- "█▀█    █▀▀▀▀    █    █▀█    █      █   █  █   █   ▄▀   ",
- "█  ▀▄  ▀█▄▄▀    ▀▄▄  █  ▀▄  ▀█▄▄▀  █   █  ▀█▄█▀  █▄▄▄▄ "
-      }
-      return opts
-    end,
+    "3rd/image.nvim",
+    opts = {
+      processor = "magick_cli",
+    },
   },
-
+  {
+    "Myzel394/easytables.nvim",
+  },
+  {
+    "TamaMcGlinn/quickfixdd",
+  },
+  {
+    "3rd/diagram.nvim",
+    dependencies = {
+      { "3rd/image.nvim" },
+    },
+  },
 }
