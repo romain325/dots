@@ -1,2 +1,2 @@
-eval "$(mise activate zsh)"
 eval "$(zoxide init zsh)"
+source <(usage g completion-init zsh)

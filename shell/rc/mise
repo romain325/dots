@@ -1,0 +1,3 @@
+eval "$(mise activate zsh)"
+
+alias r="mise run"

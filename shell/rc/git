@@ -1,0 +1,38 @@
+alias ga="git add"
+alias gcsm="git commit --signoff --message"
+alias gst="git status"
+alias glog="git log --oneline --graph --decorate"
+alias gco="git checkout --recurse-submodules"
+
+git_current_branch () {
+	local ref
+	ref=$(__git_prompt_git symbolic-ref --quiet HEAD 2> /dev/null) 
+	local ret=$? 
+	if [[ $ret != 0 ]]
+	then
+		[[ $ret == 128 ]] && return
+		ref=$(__git_prompt_git rev-parse --short HEAD 2> /dev/null)  || return
+	fi
+	echo ${ref#refs/heads/}
+}
+
+
+ggl() {
+  if [[ $# != 0 ]] && [[ $# != 1 ]]; then
+    git pull origin "${*}"
+  else
+    local b
+    [[ $# == 0 ]] && b="$(git_current_branch)"
+    git pull origin "${b:-$1}"
+  fi
+}
+
+ggp() {
+  if [[ $# != 0 ]] && [[ $# != 1 ]]; then
+    git push origin "${*}"
+  else
+    local b
+    [[ $# == 0 ]] && b="$(git_current_branch)"
+    git push origin "${b:-$1}"
+  fi
+}
